@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Jewelry — Rashma</title>
+  <meta name="description" content="Shop Rashma Jewelry: rings, bangles, chains, body jewelry and accessories in 316L stainless steel with 18K gold plating. Worldwide shipping, cash on delivery in Egypt.">
+  <meta name="theme-color" content="#294644">
+  <link rel="icon" href="images/logo-jewelry.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="shop-hero">
+      <div class="container">
+        <div class="inner dark">
+          <div class="copy reveal">
+            <div class="top"><img src="images/logo-jewelry.jpg" alt="Rashma Jewelry logo"><p class="kicker">Piercing Jewelry Shop</p></div>
+            <h1>Elevate your <em class="script">everyday look</em></h1>
+            <p>Happiness may not be for sale, but beautiful jewelry is ✨</p>
+            <div class="shop-perks">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18"/></svg>Stainless Steel 316L · 18K Gold Plated</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>Shipping all over Egypt & worldwide</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 10h3.5l3 3v2.5H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Cash on delivery in Egypt</span>
+            </div>
+          </div>
+          <div class="pics" aria-hidden="true">
+            <img src="images/rings-display.jpg" alt="" style="object-position:50% 30%">
+            <img src="images/slider-bracelets.jpg" alt="" style="object-position:50% 50%">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:44px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-chips" id="catChips"></div>
+          <div class="right">
+            <span class="count" id="count"></span>
+            <label class="sr-only" for="sort">Sort by</label>
+            <select class="sort" id="sort">
+              <option value="featured">Featured</option>
+              <option value="new">New in</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="shopGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Piercing — Rashma</title>
+  <meta name="description" content="Book your piercing or tooth gem appointment with Rashma in three quick steps. Confirmation on WhatsApp.">
+  <meta name="theme-color" content="#294644">
+  <link rel="icon" href="images/logo-piercings.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="book">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section" style="padding-top:48px">
+      <div class="container">
+        <div class="book-head reveal">
+          <p class="kicker">Rashma Piercings</p>
+          <h1>Book your <em class="script">visit</em></h1>
+          <p>Three quick steps. Your request goes straight to Rashma on WhatsApp for confirmation.</p>
+        </div>
+
+        <div class="stepper reveal" aria-label="Booking progress">
+          <div class="bar"><i></i></div>
+          <div class="step-dot on"><b>1</b>Piercing</div>
+          <div class="step-dot"><b>2</b>Date & time</div>
+          <div class="step-dot"><b>3</b>Your details</div>
+        </div>
+
+        <div class="book-grid">
+          <form class="panel" id="bookForm" novalidate>
+            <div id="bookPanel" style="scroll-margin-top:110px"></div>
+
+            <div class="step on" data-step="1">
+              <h2>What are we piercing?</h2>
+              <p class="hint">Pick one or more. Getting a few done together? Select them all.</p>
+              <div id="svcGroups"></div>
+              <p class="field" id="svcError" hidden><span class="err" style="display:block">Please choose at least one piercing to continue.</span></p>
+            </div>
+
+            <div class="step" data-step="2">
+              <h2>Pick a day & time</h2>
+              <p class="hint">Times shown are the studio’s opening hours. Rashma confirms your exact slot on WhatsApp.</p>
+              <div class="date-strip" id="dateStrip"></div>
+              <div class="slot-head"><h3>Available times</h3><span class="muted" id="slotDay" style="font-size:14px"></span></div>
+              <div class="slots" id="slots"></div>
+              <div class="pick-bar" id="pickBar" hidden>
+                <span class="pick-sum"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b id="pickText"></b></span>
+                <button type="button" class="btn btn-gold" data-go-next>Continue to confirm<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+              <p class="field" id="dtError" hidden><span class="err" style="display:block;margin-top:12px">Please choose a day and a time.</span></p>
+            </div>
+
+            <div class="step" data-step="3">
+              <h2>Confirm your booking</h2>
+              <p class="hint">Add your details, then press “Confirm booking”. WhatsApp opens with your booking ready to send.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bName">Full name</label>
+                  <input id="bName" name="name" autocomplete="name" data-rule="req" placeholder="Your name">
+                  <span class="err">Please enter your name.</span>
+                </div>
+                <div class="field">
+                  <label for="bPhone">WhatsApp number</label>
+                  <input id="bPhone" name="phone" type="tel" autocomplete="tel" data-rule="req phone" placeholder="+20 10 1234 5678">
+                  <span class="err">Please enter a valid WhatsApp number.</span>
+                </div>
+                <div class="field full">
+                  <label for="bAge">Age</label>
+                  <select id="bAge" name="age" data-rule="req">
+                    <option value="">Select</option>
+                    <option>16 or older</option>
+                    <option>Under 16 (coming with a parent or guardian)</option>
+                  </select>
+                  <span class="err">Please select your age group.</span>
+                </div>
+                <div class="field full">
+                  <label for="bNotes">Anything we should know? <span class="opt">(optional)</span></label>
+                  <textarea id="bNotes" name="notes" placeholder="Jewelry you like, a photo you’ll send, allergies…"></textarea>
+                </div>
+                <label class="check full">
+                  <input type="checkbox" name="agree" data-rule="req">
+                  <span>I’ve read the <a href="piercings.html#care" target="_blank" class="link-arrow" style="border:0;text-decoration:underline">before-your-visit & aftercare notes</a>.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost hidden" id="backBtn">Back</button>
+              <button type="button" class="btn" id="nextBtn"><span class="btn-label">Continue</span><span class="ic"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            </div>
+          </form>
+
+          <aside class="summary reveal" style="--d:.1s">
+            <h3><img src="images/logo-piercings.jpg" alt="">Your visit</h3>
+            <ul class="sum-list" id="sumList"></ul>
+            <div class="sum-meta">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="sumWhen">Choose a date & time</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sumDur">—</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Rashma Studio · Egypt</span></div>
+            </div>
+            <div class="sum-total"><span>Estimated total</span><b id="sumTotal">EGP 0</b></div>
+            <button type="button" class="btn btn-gold btn-block" id="sumBtn" data-go-next style="margin-top:18px">Continue</button>
+            <p class="sum-foot">Pay at the studio. Final price depends on the jewelry you choose.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

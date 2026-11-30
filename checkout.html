@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Rashma Jewelry</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#294644">
+  <link rel="icon" href="images/logo-jewelry.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+
+  <main class="checkout">
+    <div class="container">
+      <p class="kicker">Secure checkout</p>
+      <h1>Checkout</h1>
+
+      <div id="coWrap">
+        <form id="coForm" class="co-grid" novalidate>
+          <div>
+            <!-- Contact -->
+            <div class="panel co-section">
+              <h2><span class="n">1</span>Contact</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cName">Full name</label>
+                  <input id="cName" name="name" autocomplete="name" data-rule="req" placeholder="Your name">
+                  <span class="err">Please enter your name.</span>
+                </div>
+                <div class="field">
+                  <label for="cPhone">WhatsApp number</label>
+                  <input id="cPhone" name="phone" type="tel" autocomplete="tel" data-rule="req phone" placeholder="+20 10 1234 5678">
+                  <span class="err">Please enter a valid phone number with country code.</span>
+                </div>
+                <div class="field full">
+                  <label for="cEmail">Email <span class="opt">(optional, for your receipt)</span></label>
+                  <input id="cEmail" name="email" type="email" autocomplete="email" data-rule="email" placeholder="you@example.com">
+                  <span class="err">Please enter a valid email address.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery -->
+            <div class="panel co-section">
+              <h2><span class="n">2</span>Delivery</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cCountry">Country</label>
+                  <select id="cCountry" name="country" autocomplete="country-name"></select>
+                </div>
+                <div class="field" data-eg>
+                  <label for="cGov">Governorate</label>
+                  <select id="cGov" name="gov" data-rule="req"></select>
+                  <span class="err">Please choose your governorate.</span>
+                </div>
+                <div class="field" data-intl hidden>
+                  <label for="cZip">Postal code <span class="opt">(if any)</span></label>
+                  <input id="cZip" name="zip" autocomplete="postal-code">
+                </div>
+                <div class="field">
+                  <label for="cCity">City / area</label>
+                  <input id="cCity" name="city" autocomplete="address-level2" data-rule="req" placeholder="e.g. Nasr City">
+                  <span class="err">Please enter your city or area.</span>
+                </div>
+                <div class="field">
+                  <label for="cApt">Building, floor, apartment <span class="opt">(optional)</span></label>
+                  <input id="cApt" name="apt" autocomplete="address-line2" placeholder="e.g. Bldg 12, floor 3, apt 5">
+                </div>
+                <div class="field full">
+                  <label for="cAddress">Street address</label>
+                  <input id="cAddress" name="address" autocomplete="address-line1" data-rule="req" placeholder="Street name and number">
+                  <span class="err">Please enter your street address.</span>
+                </div>
+              </div>
+              <div class="ship-box" id="shipBox"></div>
+            </div>
+
+            <!-- Payment -->
+            <div class="panel co-section">
+              <h2><span class="n">3</span>Payment</h2>
+              <div class="pay-options" id="payOptions"></div>
+              <div class="field" style="margin-top:20px">
+                <label for="cNote">Order note <span class="opt">(optional)</span></label>
+                <textarea id="cNote" name="note" placeholder="Gift message, ring size questions, delivery instructions…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <aside class="totals co-summary">
+            <h3>Your order</h3>
+            <div class="co-items" id="coItems"></div>
+            <div class="t-row"><span>Subtotal</span><span id="coSub"></span></div>
+            <div class="t-row"><span>Delivery</span><span id="coShip"></span></div>
+            <div class="t-row total"><span>Total</span><b id="coTotal"></b></div>
+            <p class="muted" style="font-size:12.5px" id="coCurNote"></p>
+            <button type="submit" class="btn btn-block" id="placeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+              <span class="btn-label" id="placeLabel">Place order</span></button>
+            <p class="secure-note">Your order is sent to Rashma on WhatsApp for confirmation</p>
+            <div class="pay-light"><div class="pay-badges" style="justify-content:center;margin-top:12px">
+              <span class="pay-badge visa">VISA</span><span class="pay-badge"><span class="mc"><i></i><i></i></span>Mastercard</span><span class="pay-badge">Vodafone Cash</span><span class="pay-badge">InstaPay</span><span class="pay-badge">Cash on delivery</span>
+            </div></div>
+            <a href="cart.html" class="link-arrow" style="margin-top:18px;font-size:14px">Edit bag</a>
+          </aside>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piercings & Prices — Rashma</title>
+  <meta name="description" content="Rashma Piercings: certified body piercer in Egypt. Lobe, helix, daith, septum, nostril, tooth gems and ear styling. See real work, prices and book online.">
+  <meta name="theme-color" content="#294644">
+  <link rel="icon" href="images/logo-piercings.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="piercings">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <img class="logo-lg" src="images/logo-piercings.jpg" alt="Rashma Piercings logo">
+        <div class="reveal">
+          <p class="kicker">Certified Body Piercer</p>
+          <h1>For all types of <em class="script">piercings</em></h1>
+          <p class="lead">Tooth gems 💎 & styling ✨ at the Rashma studio in Egypt.</p>
+          <div class="chips-info">
+            <span class="chip-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Certified Body Piercer</span>
+            <span class="chip-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Rashma Studio · Egypt</span>
+            <span class="chip-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hoursText">Open daily</span></span>
+          </div>
+        </div>
+        <div class="page-hero-cta reveal" style="--d:.15s">
+          <a href="book.html" class="btn">Book a piercing</a>
+          <a href="#prices" class="btn btn-ghost">See prices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work" style="padding-top:48px">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <p class="kicker">@rashma_piercings</p>
+            <h2>Recent <em class="script">work</em></h2>
+          </div>
+          <div class="work-tools">
+            <div class="filter-chips" id="workChips">
+              <button type="button" class="chip on" data-tag="all">All</button>
+              <button type="button" class="chip" data-tag="ear">Ear</button>
+              <button type="button" class="chip" data-tag="face">Face</button>
+              <button type="button" class="chip" data-tag="gems">Tooth gems</button>
+            </div>
+            <button type="button" class="round-btn" id="workPrev" aria-label="Previous"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="round-btn" id="workNext" aria-label="Next"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel reveal" id="workCarousel"></div>
+        <p class="price-note" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>Tap any photo to watch the full video on <a href="https://www.instagram.com/rashma_piercings/" target="_blank" rel="noopener" class="link-arrow">@rashma_piercings</a></span></p>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="section" id="prices" style="padding-top:24px">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Rashma Piercings</p>
+          <h2>Services & <em class="script">prices</em></h2>
+        </div>
+        <div class="prices-wrap">
+          <div class="reveal">
+            <div class="tabs" id="priceTabs" role="tablist"></div>
+            <div class="price-list" id="priceList"></div>
+            <p class="price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <span>Prices are starting prices. The final price depends on the jewelry you choose at the studio. Pay at your visit by cash, card, Vodafone Cash or InstaPay.</span></p>
+          </div>
+          <aside class="cta-card reveal" style="--d:.1s">
+            <img src="images/logo-piercings.jpg" alt="">
+            <h3>Book your <em class="script">appointment</em></h3>
+            <p>Choose your piercing, day and time. Your booking goes straight to Rashma on WhatsApp.</p>
+            <a href="book.html" class="btn btn-gold">Book now</a>
+            <a href="https://wa.me/249902000720?text=Hi%20Rashma%20%E2%9C%A8%20I%20have%20a%20question%20about%20piercings" target="_blank" rel="noopener" class="btn btn-ghost">Ask a question</a>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Book several piercings in one visit</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Confirmation on WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Piercings, tooth gems & styling</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care -->
+    <section class="section" id="care" style="padding-top:24px">
+      <div class="container" style="max-width:860px">
+        <div class="section-head center reveal">
+          <p class="kicker">Before & after</p>
+          <h2>Good to <em class="script">know</em></h2>
+        </div>
+        <div class="accordion reveal">
+          <details class="acc" open>
+            <summary>Before your visit<span class="pm"></span></summary>
+            <div class="acc-body"><ul>
+              <li>Eat something light and drink water an hour or two before your appointment.</li>
+              <li>Bring a photo ID. Under 16? Please come with a parent or guardian.</li>
+              <li>Arrive 10 minutes early so we can choose your jewelry together.</li>
+            </ul></div>
+          </details>
+          <details class="acc">
+            <summary>Aftercare basics<span class="pm"></span></summary>
+            <div class="acc-body"><ul>
+              <li>Rinse twice a day with sterile saline spray, then pat dry with clean gauze.</li>
+              <li>Don’t twist or touch your new piercing with unwashed hands.</li>
+              <li>Avoid pools, the sea and sleeping on it for the first weeks.</li>
+              <li>Healing takes time: around 6–8 weeks for lobes and 6–12 months for cartilage.</li>
+            </ul></div>
+          </details>
+          <details class="acc">
+            <summary>Booking & rescheduling<span class="pm"></span></summary>
+            <div class="acc-body"><ul>
+              <li>Your request is confirmed once Rashma replies on WhatsApp.</li>
+              <li>Need to move your appointment? Just message us at least 24 hours before.</li>
+              <li>Want a full ear look? Book an ear styling session and we’ll plan it with you.</li>
+            </ul></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
