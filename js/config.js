@@ -10,9 +10,11 @@ window.RASHMA = {
   founder: 'Hiba Awad',
   founderAr: 'هبة عوض',
 
-  /* WhatsApp number that receives bookings & orders (digits only, with country code) */
-  whatsapp: '249902000720',
-  whatsappDisplay: '+249 90 2000 720',
+  /* WhatsApp numbers from her Instagram bios (digits only, with country code) */
+  whatsapp: '201200006890',            // @rashma_piercings WhatsApp link · bookings & piercing questions
+  whatsappDisplay: '+20 120 000 6890',
+  whatsappShop: '249902000720',        // @rashma_jewelry "Order Number" · jewelry orders
+  whatsappShopDisplay: '+249 90 2000 720',
 
   instagram: { piercings: 'rashma_piercings', jewelry: 'rashma_jewelry' },
 
