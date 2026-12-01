@@ -26,7 +26,7 @@ window.RASHMA_AR = {
   'Cash on delivery · Vodafone Cash · InstaPay · Visa · Mastercard': 'الدفع عند الاستلام · فودافون كاش · إنستاباي · فيزا · ماستركارد',
   'Certified Body Piercer · For all types of piercings, tooth gems & styling.': 'بيرسر معتمدة · لكل أنواع البيرسينج وجواهر الأسنان والتنسيق.',
   'Founder': 'المؤسسة', 'Our work': 'أعمالنا', 'Prices': 'الأسعار', 'Book an appointment': 'احجز موعدًا', 'Aftercare': 'العناية بعد البيرسينج',
-  'Shop all': 'كل المنتجات', 'Say hello': 'تواصل معنا', 'Egypt': 'مصر', 'We accept': 'طرق الدفع',
+  'Shop all': 'كل المنتجات', 'Say hello': 'تواصل معنا', 'Jewelry orders': 'طلبات المجوهرات', 'Egypt': 'مصر', 'We accept': 'طرق الدفع',
   'Rashma · Piercings & Jewelry': 'رشمه · بيرسينج ومجوهرات',
   'A little sparkle might be all you need ✨': 'لمعة صغيرة قد تكون كل ما تحتاجينه ✨',
   'Vodafone Cash': 'فودافون كاش', 'InstaPay': 'إنستاباي', 'Cash on delivery': 'الدفع عند الاستلام',
