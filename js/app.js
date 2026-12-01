@@ -125,7 +125,13 @@
     return price;
   }
   const optText = opts => Object.keys(opts || {}).map(k => `${tr(k)}: ${tr(opts[k])}`).join(' · ');
-  const waLink = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+  /* Piercings & bookings go to the @rashma_piercings WhatsApp; jewelry orders to the @rashma_jewelry order number */
+  const waLink = (text, shop) => `https://wa.me/${(shop && C.whatsappShop) || C.whatsapp}?text=${encodeURIComponent(text)}`;
+  const SHOP_PAGE = ['shop', 'product', 'cart', 'checkout', 'order-confirmed'].includes(document.body.dataset.page);
+  const hiLink = () => waLink('Hi Rashma ✨', SHOP_PAGE);
+  /* Keeps phone numbers left-to-right inside Arabic text */
+  const telHTML = s => `<bdi dir="ltr" class="tel">${esc(s)}</bdi>`;
+  const telTxt = s => (LANG === 'ar' ? '\u200E' : '') + s;
   const rand = n => String(Math.floor(Math.random() * Math.pow(10, n))).padStart(n, '0');
   const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
   const pad = n => String(n).padStart(2, '0');
@@ -297,7 +303,7 @@
         <div class="bottom">
           <div class="cur-toggle" role="group" aria-label="Currency" style="align-self:flex-start"><button type="button" data-cur="EGP">EGP</button><button type="button" data-cur="USD">USD</button></div>
           <a href="book.html" class="btn btn-gold btn-block">Book a piercing</a>
-          <a href="${waLink('Hi Rashma ✨')}" target="_blank" rel="noopener" class="btn btn-ghost btn-block" style="--fg:var(--cream);border-color:rgba(248,243,236,.4)">${I.wa} Chat on WhatsApp</a>
+          <a href="${hiLink()}" target="_blank" rel="noopener" class="btn btn-ghost btn-block" style="--fg:var(--cream);border-color:rgba(248,243,236,.4)">${I.wa} Chat on WhatsApp</a>
         </div>
       </div>`;
     }
@@ -315,7 +321,7 @@
               <div class="social-row">
                 <a href="https://www.instagram.com/${C.instagram.piercings}/" target="_blank" rel="noopener" aria-label="Rashma Piercings on Instagram">${I.ig}</a>
                 <a href="https://www.instagram.com/${C.instagram.jewelry}/" target="_blank" rel="noopener" aria-label="Rashma Jewelry on Instagram">${I.gem}</a>
-                <a href="${waLink('Hi Rashma ✨')}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>
+                <a href="${hiLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>
               </div>
             </div>
             <div>
@@ -340,7 +346,8 @@
               <ul>
                 <li><a class="ig-line" href="https://www.instagram.com/${C.instagram.piercings}/" target="_blank" rel="noopener">${I.ig} @${C.instagram.piercings}</a></li>
                 <li><a class="ig-line" href="https://www.instagram.com/${C.instagram.jewelry}/" target="_blank" rel="noopener">${I.ig} @${C.instagram.jewelry}</a></li>
-                <li><a class="ig-line" href="${waLink('Hi Rashma ✨')}" target="_blank" rel="noopener">${I.wa} ${esc(C.whatsappDisplay)}</a></li>
+                <li><a class="ig-line" href="${waLink('Hi Rashma ✨')}" target="_blank" rel="noopener">${I.wa} <span>Piercings</span> ${telHTML(C.whatsappDisplay)}</a></li>
+                <li><a class="ig-line" href="${waLink('Hi Rashma ✨', true)}" target="_blank" rel="noopener">${I.wa} <span>Jewelry orders</span> ${telHTML(C.whatsappShopDisplay)}</a></li>
                 <li class="ig-line">${I.pin} <span>Egypt</span></li>
               </ul>
               <h5 style="margin-top:26px">We accept</h5>
@@ -370,7 +377,7 @@
         </div>
       </aside>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
-      ${['checkout', 'book'].includes(page) ? '' : `<a class="wa-fab" href="${waLink('Hi Rashma ✨')}" target="_blank" rel="noopener" aria-label="Chat with Rashma on WhatsApp">${I.wa}</a>`}
+      ${['checkout', 'book'].includes(page) ? '' : `<a class="wa-fab" href="${hiLink()}" target="_blank" rel="noopener" aria-label="Chat with Rashma on WhatsApp">${I.wa}</a>`}
     `);
   }
 
@@ -689,7 +696,7 @@
         `${tr('Estimated price')}: ${money(b.total, 'EGP')} (${tr('about')} ${sumMins(b.mins)})`,
         '',
         `${tr('Name')}: ${b.name}`,
-        `${tr('WhatsApp')}: ${b.phone}`,
+        `${tr('WhatsApp')}: ${telTxt(b.phone)}`,
         `${tr('Age')}: ${tr(b.age)}`,
         b.notes ? `${tr('Notes')}: ${b.notes}` : null,
         '',
@@ -740,7 +747,7 @@
     $('#cfServices').innerHTML = b.services.map(s => `<li><span>${esc(s.name)}</span><span>${money(s.price, 'EGP')}</span></li>`).join('') +
       `<li class="tot"><span>Estimated total</span><span>${money(b.total, 'EGP')}</span></li>`;
     $('#cfWhen').innerHTML = `${fmtDate(b.date)}<br>${fmtTime(b.time)} · ${tr('about')} ${sumMins(b.mins)}`;
-    $('#cfWho').innerHTML = `${esc(b.name)}<br>${esc(b.phone)}`;
+    $('#cfWho').innerHTML = `${esc(b.name)}<br>${telHTML(b.phone)}`;
     $$('.cf-wa').forEach(a => { a.href = b.wa; });
     $('#cfStatus').textContent = b.waOpened
       ? 'WhatsApp opened in a new tab with your booking ready — just tap send.'
@@ -1038,12 +1045,12 @@
         `${tr('Payment')}: ${payLabel(pay)}`,
         '',
         `${tr('Name')}: ${cust.name}`,
-        `${tr('WhatsApp')}: ${cust.phone}`,
+        `${tr('WhatsApp')}: ${telTxt(cust.phone)}`,
         cust.email ? `${tr('Email')}: ${cust.email}` : null,
         `${tr('Deliver to')}: ${addr}`,
         order.note ? `${tr('Note')}: ${order.note}` : null
       ].filter(x => x !== null).join('\n');
-      order.wa = waLink(msg);
+      order.wa = waLink(msg, true);
       const btn = $('#placeBtn'); btn.classList.add('loading');
       order.waOpened = openWA(order.wa);
       store.set('rashma_last_order', order);
@@ -1069,7 +1076,7 @@
     const waStep = (title, text) => `<div class="next-step"><span class="n">{n}</span><div><h4>${title}</h4><p>${text}</p>
       <div class="copy-row"><a class="btn btn-sm btn-wa cf-wa" href="${o.wa}" target="_blank" rel="noopener">${I.wa} Send on WhatsApp</a></div></div></div>`;
     const copyStep = (title, text, value) => `<div class="next-step"><span class="n">{n}</span><div><h4>${title}</h4><p>${text}</p>
-      <div class="copy-row"><code>${esc(value)}</code><button type="button" class="copy-btn" data-copy="${esc(value)}">${I.copy} Copy</button></div></div></div>`;
+      <div class="copy-row"><code dir="ltr">${esc(value)}</code><button type="button" class="copy-btn" data-copy="${esc(value)}">${I.copy} Copy</button></div></div></div>`;
     const plain = (title, text) => `<div class="next-step"><span class="n">{n}</span><div><h4>${title}</h4><p>${text}</p></div></div>`;
     const ship = plain('We pack & ship', `${tr('Your order is packed with care and sent with')} ${esc(o.shipLabel)} — ${esc(o.eta)}.`);
     let steps;
@@ -1092,7 +1099,7 @@
       : 'Tap “Send on WhatsApp” so Rashma receives your order.';
 
     const cu = o.customer;
-    $('#cfAddr').innerHTML = `${esc(cu.name)}<br>${esc([cu.apt, cu.address].filter(Boolean).join(LANG === 'ar' ? '، ' : ', '))}<br>${esc([cu.city, tr(cu.gov), cu.zip].filter(Boolean).join(LANG === 'ar' ? '، ' : ', '))}<br>${esc(tr(cu.country))}<br>${esc(cu.phone)}`;
+    $('#cfAddr').innerHTML = `${esc(cu.name)}<br>${esc([cu.apt, cu.address].filter(Boolean).join(LANG === 'ar' ? '، ' : ', '))}<br>${esc([cu.city, tr(cu.gov), cu.zip].filter(Boolean).join(LANG === 'ar' ? '، ' : ', '))}<br>${esc(tr(cu.country))}<br>${telHTML(cu.phone)}`;
     $('#cfPay').textContent = payLabel(o.payment);
     $('#cfItems').innerHTML = o.items.map(i => `<li><span>${esc(tr(i.name))} × ${i.qty}${optText(i.opts) ? `<br><small class="muted">${esc(optText(i.opts))}</small>` : ''}</span><span>${money(i.price * i.qty, c)}</span></li>`).join('') +
       `<li><span>Delivery</span><span>${o.shipping === 0 ? 'Free' : money(o.shipping, c)}</span></li>` +
